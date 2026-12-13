@@ -1,5 +1,5 @@
 Release Notes Guide
-This page gives an overview of the PR release note process.
+This page gives an overview of the Commit release note process.
 
 Like all documentation, release notes are written as markdown files. 
 
@@ -22,10 +22,10 @@ The following are examples of when release notes are not required:
 If in doubt check for guidance.
 
 How to add a release note:
-During normal development, add a release note to your PR and name it in one of the following ways:
+During normal development, add a release note to your commit and name it in one of the following ways:
 
-Using the Pull Request (PR) number (preferred method)
-Using the issue number (to be used if multiple PRs stem from the same issue)
+Using the branch name (prefered name)
+Using a short issue describtor (to be used if multiple branches stem from the same issue)
 
 How to write a release note
 When adding a release note, always start it with - so that it will be formatted as a bullet point in the collated list, e.g. - A new release note.. Release notes are intended for our non-developer scientific users and should be direct, clear and concise. Your note should summarise your work to a non-developer audience without containing lengthy details of the implementation in the code base.

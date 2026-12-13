@@ -24,6 +24,126 @@ Choose the workflow appropriate to the task:
 
 Establish a verification strategy before implementation. Prefer the smallest correct change that fits established abstractions; do not introduce an alternative architecture or workaround merely for speed. If a bug cannot be reproduced, record the uncertainty and use the best available diagnostic evidence. Do not repeat speculative edits without new evidence.
 
+## 2. Git Branching and Commit Policy
+
+All new features and bug fixes must be developed on dedicated
+Git branches with clearly scoped commits. A commit should contain one coherent, reviewable development step.
+
+### 2.1 Branch Creation
+
+Before modifying code:
+
+1. Check the current Git branch and working-tree status.
+2. Identify the appropriate base branch.
+3. Create a new branch for new requested feature or bug fix.
+4. Never implement new features or bug fixes directly on the main, or master branches.
+5. Do not reuse an existing feature branch for unrelated work.
+6. Preserve all unrelated uncommitted changes.
+
+Use descriptive branch names:
+
+- feature/<short-description>
+- fix/<short-description>
+- refactor/<short-description>
+
+Examples:
+
+- feature/add-batch-fitting
+- fix/incorrect-error-propagation
+- refactor/simplify-model-validation
+
+If a suitable branch already exists for the same task,
+continue using it rather than creating another branch.
+
+If unrelated uncommitted changes prevent safe branch creation,
+do not discard or overwrite them. Report the conflict and
+request guidance when necessary.
+
+### 2.2 Commit Organisation
+
+Every feature or bug fix must have its own commits.
+
+Requirements:
+
+1. Never combine unrelated features or bug fixes in one commit.
+2. Prefer logically coherent, independently reviewable
+   commits.
+3. Separate unrelated refactoring from functional changes.
+4. Include relevant tests with the corresponding implementation
+   change in a clearly related commit.
+5. Do not commit generated files, temporary files, or unrelated
+   modifications unless explicitly required.
+6. Review staged changes before committing.
+7. Ensure each commit has a descriptive message.
+8. Do not amend or rewrite existing shared commits without
+   explicit authorisation.
+
+Use conventional commit messages:
+
+- feat: add batch fitting support
+- fix: correct uncertainty propagation
+- refactor: simplify parameter validation
+- test: add regression tests for fitting
+- docs: document new fitting workflow
+
+A feature may require multiple commits, but every commit
+must belong to the same clearly defined development task.
+
+### 2.3 Commit Verification
+
+Before creating a commit:
+
+1. Review git status.
+2. Review the relevant git diff.
+3. Run applicable targeted tests.
+4. Run relevant formatting and static checks.
+5. Stage only files belonging to the current task.
+6. Review the staged diff.
+7. Create the commit.
+
+Do not create a commit containing known failing changes
+unless explicitly authorised or the commit is intentionally
+part of a documented work-in-progress workflow.
+
+### 2.4 Branch Isolation
+
+Each branch must represent one independently reviewable
+feature, bug fix, or refactoring task.
+
+Do not:
+
+- Combine unrelated tasks in the same branch.
+- Modify unrelated functionality.
+- Merge unrelated branches automatically.
+- Rewrite another contributor's history.
+
+If a task reveals another independent problem, document
+it separately rather than expanding the current branch
+without justification.
+
+### 2.5 Completion Requirements
+
+A development task is complete only when:
+
+- [ ] Changes are isolated on the appropriate task branch.
+- [ ] Commits are logically organised.
+- [ ] Commit messages describe the changes.
+- [ ] Relevant tests and checks have passed.
+- [ ] Documentation and release notes are updated.
+- [ ] The final working-tree status has been reviewed.
+- [ ] Remaining uncommitted changes are explained.
+
+The final report must include:
+
+- Branch name.
+- Commit hashes and summaries.
+- Files changed.
+- Tests and verification results.
+- Documentation and release-note status.
+- Remaining uncommitted changes.
+- Any unresolved issues.
+
+
 ## 3. Architecture and preventive safeguards
 
 Treat the repository both as a product and as an example for future contributors and agents. Aim to eliminate recurring error classes, not merely individual symptoms.
@@ -32,7 +152,7 @@ Treat the repository both as a product and as an example for future contributors
 - Avoid circular dependencies, unnecessary global state, duplicated functionality, hidden dependencies and architectural exceptions.
 - Before adding an abstraction or dependency, check whether an existing one can be improved or reused.
 - Encode recurring constraints at the strongest practical level: **architecture/API design -> types and static checks -> automated tests and runtime assertions -> written guidance -> human review**. The order is a design preference, not a substitute for complementary safeguards.
-- Where practical, make rules executable through linting, import restrictions, dependency checks, interface validation or CI. Verify that a new safeguard detects the original violation.
+- Where practical, make rules executable through linting, import restrictions, dependency checks, or interface validation. Verify that a new safeguard detects the original violation.
 - When correcting a recurring defect, investigate its cause and similar occurrences; remove obsolete workarounds and update relevant examples within scope. Do not add another warning to this file if a reliable technical safeguard can prevent recurrence.
 - Use comments to explain non-obvious invariants, scientific assumptions, public contracts and design decisions, not to excuse avoidable workarounds or restate code.
 
@@ -63,9 +183,8 @@ For scientific changes, make results traceable and reproducible to the extent pr
 
 - Preserve identifiable inputs, processing and calibration parameters, model and algorithm versions, output units, relevant metadata and links to original experimental data. Never silently overwrite raw data.
 - Use existing environment/dependency management. Record relevant Python, library, compiler, OS, architecture, build, acceleration and random-generator settings when they affect results.
-- Control random seeds and generators where practical; independently test stochastic properties. A fixed seed does not guarantee bitwise identity across platforms.
 - Use version-controlled, deterministic test fixtures where practical; document tolerances and reference-data provenance. Avoid uncontrolled network dependencies and follow repository policy for large datasets.
-- Where bitwise reproduction is impractical, define acceptable numerical reproducibility and disclose limitations.
+- Define acceptable numerical reproducibility and disclose limitations.
 
 ## 7. Documentation and release notes
 
@@ -82,7 +201,6 @@ Suggested components (adapt directory names to the actual repository; do not cre
 
 - `scientific/AGENTS.md`: physical models, units, numerical accuracy and independent benchmarks.
 - `reduction/AGENTS.md`: raw data integrity, calibration, metadata, uncertainty and reproducible reduction.
-- `fitting/AGENTS.md`: parameter definitions, optimisers, identifiability, uncertainties and fit diagnostics.
 - `gui/AGENTS.md`: interaction states, accessibility, responsiveness and GUI testing.
 - `tests/AGENTS.md`: deterministic fixtures, regression tests and defensible expected results.
 - `docs/AGENTS.md`: scientific-user documentation, examples and release-note coordination.
