@@ -2,15 +2,7 @@
 
 Instructions for autonomous development in this scientific software repository. Apply the relevant safeguards proportionately to the scope and risk of each task. Do not claim success without evidence.
 
-## 1. Scope and authority
-
-- Work independently on routine, reversible changes within the requested scope. Inspect code, run permitted local commands and tests, and iterate on failures.
-- Do not deploy, merge, publish, modify production systems, delete unrelated work, or perform destructive operations without explicit authorisation.
-- Preserve unrelated working-tree changes. Do not revert them or include them in commits.
-- Seek human input for materially ambiguous requirements, significant architectural or incompatible public API changes, security-sensitive decisions, or unresolved critical risks. Scientific changes requiring review are specified below.
-- Keep changes focused; avoid unrelated refactors and dependencies unless necessary and justified.
-
-## 2. Understand and plan
+## Understand and plan
 
 Before editing, inspect the relevant code, tests, repository structure and documentation. Identify entry points, interfaces, dependencies, architectural boundaries and existing supported patterns. Do not copy deprecated, transitional or questionable patterns merely because they already exist.
 
@@ -23,6 +15,26 @@ Choose the workflow appropriate to the task:
 - **Architecture:** analyse alternatives and compatibility -> obtain review where needed -> implement -> verify.
 
 Establish a verification strategy before implementation. Prefer the smallest correct change that fits established abstractions; do not introduce an alternative architecture or workaround merely for speed. If a bug cannot be reproduced, record the uncertainty and use the best available diagnostic evidence. Do not repeat speculative edits without new evidence.
+
+## Legacy Code Rehabilitation
+
+When assessing or rehabilitating an existing codebase,
+follow REHABILITATION.md.
+
+Begin with a strictly read-only repository audit.
+Establish independent specifications and verification
+before modifying production code.
+
+Do not proceed from auditing to implementation
+without explicit authorisation.
+
+## 1. Scope and authority
+
+- Work independently on routine, reversible changes within the requested scope. Inspect code, run permitted local commands and tests, and iterate on failures.
+- Do not deploy, merge, publish, modify production systems, delete unrelated work, or perform destructive operations without explicit authorisation.
+- Preserve unrelated working-tree changes. Do not revert them or include them in commits.
+- Seek human input for materially ambiguous requirements, significant architectural or incompatible public API changes, security-sensitive decisions, or unresolved critical risks. Scientific changes requiring review are specified below.
+- Keep changes focused; avoid unrelated refactors and dependencies unless necessary and justified.
 
 ## 2. Git Branching and Commit Policy
 
@@ -165,6 +177,7 @@ Treat the repository both as a product and as an example for future contributors
 - A successful build or passing unit tests alone does not prove runtime or scientific correctness. Never report a check as passed unless it was executed and passed.
 - Prefer deterministic, reusable verification tools and fixtures over repeated manual checks when the benefit justifies their maintenance. Consider property-based, state-machine, invariant or formal checks for complex behaviour, proportionate to risk.
 - If a command fails, record the command, relevant error, likely cause and next action. If verification is blocked, report what remains unverified and the associated risk.
+
 
 ## 5. Scientific correctness
 
